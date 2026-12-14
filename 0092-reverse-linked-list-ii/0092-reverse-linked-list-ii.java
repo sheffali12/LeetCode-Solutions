@@ -10,39 +10,33 @@
  */
 class Solution {
     public ListNode reverseBetween(ListNode head, int left, int right) {
-     if(left==right){
-        return head ;
-     }  
-     // Skip the first left-1 node 
+        // ceate a dummy node to point to the head;
 
-     ListNode current  = head ;
-     ListNode prev = null;
+        ListNode dummy = new ListNode(0);
+        dummy.next = head ;
+    // make markers for currentNode
 
-     for(int i = 0 ; current != null && i<left-1; i++){
-        prev = current ;
-        current = current.next ;
-     } 
-ListNode last = prev;
-ListNode newEnd = current ;
+    ListNode leftPre = dummy;
+    ListNode currNode = head;
 
-// reverse the linked list b/w left and right 
+    for(int i = 0 ; i<left-1;i++){
+    leftPre = leftPre.next;
+    currNode = currNode.next;
+    } 
+    ListNode sublisted = currNode ;
 
-ListNode next = current.next ;
-for(int i = 0 ; current != null && i<right-left+1 ; i++){
-    current.next = prev;
-    prev = current ;
-    current = next ;
+    ListNode preNode = null;
+    for(int i  = 0 ; i<=right-left ; i++){
+        ListNode nextNode = currNode.next;
+        currNode.next = preNode;
+        preNode = currNode ;
+        currNode = nextNode;
 
-    if(next!=null){
-        next = next.next ;
+    } 
+    leftPre.next = preNode;
+    sublisted.next = currNode;
+
+    return dummy.next;
     }
-} 
-if(last!=null){
-    last.next = prev ;
-} else{
-    head = prev ;
-}
-newEnd.next = current ;
-return head ;
-} 
+    
 }
