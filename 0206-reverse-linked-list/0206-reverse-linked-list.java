@@ -10,21 +10,26 @@
  */
 class Solution {
     public ListNode reverseList(ListNode head) {
-        
-        Stack<Integer> valueStack = new Stack<>();
-        
-        while(head!=null){
-        valueStack.push(head.val);
-        head= head.next ;
-        }
-        ListNode reversedList = new ListNode(Integer.MIN_VALUE);
-        ListNode ptr = reversedList;
+      if(head==null){
+        return null;
+      }
 
-        while(!valueStack.isEmpty()){
-            ptr.next = new ListNode(valueStack.pop());
-            ptr = ptr.next;
-        }
+      if(head.next == null){
+        return head;
+      }
+    
+    ListNode preNode = null;
+    ListNode currNode = head; 
+    
 
-        return reversedList.next;
+    while(currNode!=null){
+        ListNode nextNode = currNode.next;
+        currNode.next = preNode;
+        preNode = currNode;
+        currNode = nextNode;
     }
+    head = preNode;
+
+    return head;
+}
 }
