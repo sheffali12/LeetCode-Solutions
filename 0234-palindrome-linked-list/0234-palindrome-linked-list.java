@@ -9,50 +9,60 @@
  * }
  */
 class Solution {
-    public ListNode middleNode(ListNode head) {
-        ListNode s = head;
-        ListNode f = head;
-
-        while (f != null && f.next != null) {
-            s = s.next;
-            f = f.next.next;
-        }
-        return s;
-    }
-
-    public ListNode reverseList(ListNode head) {
-        if (head == null) return null;
-        ListNode prev = null;
-        ListNode present = head;
-
-        while (present != null) {
-            ListNode next = present.next;
-            present.next = prev;
-            prev = present;
-            present = next;
-        }
-        return prev;
-    }
-
     public boolean isPalindrome(ListNode head) {
-        ListNode mid = middleNode(head);
-        ListNode headSecond = reverseList(mid);
-        ListNode reverseHead = headSecond; // save to restore later
+        //Find the middle node 
 
-        ListNode p1 = head;
-        ListNode p2 = headSecond;
-        boolean result = true;
+        ListNode fast = head ;
+        ListNode slow = head;
+        while(fast!=null && fast.next !=null){
+            fast = fast.next.next;
+            slow = slow.next ;
+        } 
 
-        while (p2 != null) {
-            if (p1.val != p2.val) {
-                result = false;
-                break;
-            }
-            p1 = p1.next;
-            p2 = p2.next;
+        if(fast != null){
+            slow = slow.next;
+        } 
+
+        // Reversing the second list 
+
+        slow = reverseList(slow);
+        fast= head;
+    
+    //start comparing 
+
+    while(slow != null){
+        if(fast.val != slow.val){
+            return false;
         }
 
-        reverseList(reverseHead); // restore original list (optional)
-        return result;
+        fast = fast.next ;
+        slow = slow.next;
     }
+return true ;
+    }
+
+private ListNode reverseList(ListNode head){
+    if(head==null){
+        return null;
+    } 
+
+    if(head.next == null){
+        return head;
+    }
+     
+     ListNode preNode = null;
+     ListNode currNode = head;
+
+     while(currNode!=null){
+        ListNode nextNode = currNode.next;
+        currNode.next = preNode;
+        preNode = currNode;
+        currNode = nextNode;
+        
+     }
+     head = preNode;
+
+     return head ;
+}
+
 }
